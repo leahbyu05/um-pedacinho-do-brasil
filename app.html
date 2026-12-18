@@ -1,261 +1,995 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Discover Brazil | Culture Quiz</title>
-
+    <title>Tambaú Beach Walk | Um Pedacinho do Brasil</title>
     <style>
-        
-<style>
-    body {
-        background-color: #F6F0E5;
-        font-family: Georgia, serif;
-        color: #174D38;
-        margin: 0;
-        padding: 40px 20px;
-    }
+        :root {
+            color-scheme: light;
+            --green: #174d38;
+            --green-dark: #103a2a;
+            --yellow: #f3c94f;
+            --orange: #c96a43;
+            --cream: #f6f0e5;
+            --ink: #20352c;
+            --muted: #64736a;
+        }
 
-    .quiz-container {
-        background-color: white;
-        max-width: 700px;
-        margin: 40px auto;
-        padding: 40px;
-        border-radius: 15px;
-        text-align: center;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-    }
+        * {
+            box-sizing: border-box;
+        }
 
-    h1 {
-        font-size: 42px;
-        color: #174D38;
-        margin-bottom: 10px;
-    }
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 28px 18px 48px;
+            color: var(--ink);
+            background:
+                radial-gradient(ellipse at 10% 12%, rgba(243, 201, 79, .2), transparent 25%),
+                radial-gradient(ellipse at 90% 85%, rgba(23, 77, 56, .12), transparent 30%),
+                var(--cream);
+            font-family: Arial, sans-serif;
+        }
 
-    h2 {
-        color: #B85E43;
-        font-size: 24px;
-    }
+        button {
+            font: inherit;
+        }
 
-    p {
-        font-family: Arial, sans-serif;
-        color: #444444;
-        line-height: 1.6;
-    }
+        [hidden] {
+            display: none !important;
+        }
 
-    #question {
-        margin-top: 35px;
-        font-size: 22px;
-    }
+        .back-link {
+            display: inline-block;
+            margin: 0 auto 18px;
+            color: var(--green);
+            font-weight: 700;
+            text-decoration: none;
+        }
 
-    #answers {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        margin: 25px 0;
-    }
+        .back-link:hover {
+            color: var(--orange);
+        }
 
-    #answers button {
-        background-color: #E5EDE5;
-        color: #174D38;
-        border: 2px solid #174D38;
-        padding: 14px;
-        border-radius: 8px;
-        font-size: 16px;
-        cursor: pointer;
-    }
+        .game {
+            max-width: 900px;
+            margin: 0 auto;
+            overflow: hidden;
+            border: 3px solid var(--green);
+            border-radius: 22px;
+            background: #fffdf8;
+            box-shadow: 0 12px 0 rgba(16, 58, 42, .12), 0 24px 55px rgba(32, 53, 44, .12);
+        }
 
-    #answers button:hover {
-        background-color: #174D38;
-        color: white;
-    }
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 18px 26px;
+            color: white;
+            background: var(--green);
+        }
 
-    #feedback {
-        font-weight: bold;
-        min-height: 25px;
-    }
+        .brand {
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
 
-    #next-button {
-        background-color: #B85E43;
-        color: white;
-        border: none;
-        padding: 14px 30px;
-        border-radius: 8px;
-        font-size: 16px;
-        cursor: pointer;
-    }
+        .xp {
+            padding: 8px 13px;
+            border: 2px solid rgba(255, 255, 255, .35);
+            border-radius: 999px;
+            color: var(--yellow);
+            font-size: 14px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
 
-    #next-button:hover {
-        background-color: #93452F;
-    }
-    .back-link {
-    display: inline-block;
-    color: #174D38;
-    text-decoration: none;
-    font-family: Arial, sans-serif;
-    font-weight: bold;
-    margin: 0 auto 20px;
-}
+        main {
+            padding: 28px clamp(18px, 5vw, 48px) 38px;
+        }
 
-.back-link:hover {
-    color: #B85E43;
-}
-</style>
+        .hero {
+            position: relative;
+            padding: 32px 22px;
+            overflow: hidden;
+            border: 2px solid #e6dfce;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #f8edc8, #e5f0df 70%);
+            text-align: center;
+        }
 
+        .hero::after {
+            position: absolute;
+            right: -24px;
+            bottom: -68px;
+            width: 220px;
+            height: 150px;
+            border: 2px solid rgba(23, 77, 56, .14);
+            border-radius: 50%;
+            content: "";
+            transform: rotate(-24deg);
+        }
+
+        .eyebrow {
+            margin: 0 0 10px;
+            color: var(--orange);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0;
+            color: var(--green);
+            font-family: Georgia, serif;
+            font-size: clamp(36px, 7vw, 58px);
+            line-height: 1;
+        }
+
+        .hero p {
+            max-width: 560px;
+            margin: 14px auto 0;
+            color: #43574a;
+            line-height: 1.6;
+        }
+
+        .beach-scene {
+            position: relative;
+            height: clamp(320px, 42vw, 370px);
+            margin: 24px 0 10px;
+            overflow: hidden;
+            border: 2px solid #d5e4d7;
+            border-radius: 18px;
+            background: #bce7ea;
+            isolation: isolate;
+        }
+
+        .beach-art {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .scene-caption {
+            position: absolute;
+            z-index: 1;
+            top: 12px;
+            left: 14px;
+            padding: 7px 10px;
+            border: 1px solid rgba(255, 255, 255, .8);
+            border-radius: 999px;
+            color: var(--green-dark);
+            background: rgba(255, 253, 248, .9);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .beach-marker {
+            position: absolute;
+            z-index: 2;
+            bottom: 20%;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            gap: 2px;
+            width: 58px;
+            color: var(--green-dark);
+            font-size: 10px;
+            font-weight: 800;
+            text-align: center;
+            transform: translateX(-50%);
+        }
+
+        .marker-icon {
+            display: grid;
+            width: 28px;
+            height: 28px;
+            place-items: center;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            background: #f3c94f;
+            box-shadow: 0 2px 6px rgba(16, 58, 42, .2);
+            font-size: 15px;
+            filter: grayscale(1);
+        }
+
+        .beach-marker.active .marker-icon,
+        .beach-marker.complete .marker-icon {
+            border-color: var(--green);
+            filter: none;
+        }
+
+        .beach-marker.complete .marker-icon {
+            background: #dcebd8;
+        }
+
+        .walker {
+            position: absolute;
+            z-index: 3;
+            bottom: 10%;
+            left: 4%;
+            width: 48px;
+            height: 72px;
+            line-height: 1;
+            transform: translateX(-50%);
+            transition: left 1.2s cubic-bezier(.2, .75, .25, 1);
+        }
+
+        .pixel-person {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+            shape-rendering: crispEdges;
+        }
+
+        .person-body {
+            transform-box: fill-box;
+            transform-origin: center bottom;
+        }
+
+        .walker.walking {
+            animation: stroll .26s ease-in-out infinite alternate;
+        }
+
+        .walker.walking .person-body {
+            animation: body-bob .26s steps(2, end) infinite alternate;
+        }
+
+        .walker.walking .leg-back {
+            animation: step-back .26s steps(2, end) infinite alternate;
+        }
+
+        .walker.walking .leg-front {
+            animation: step-front .26s steps(2, end) infinite alternate;
+        }
+
+        .person-leg {
+            transform-box: fill-box;
+            transform-origin: center top;
+            transition: transform .12s steps(2, end);
+        }
+
+        .quiz-popup,
+        .arrival-popup {
+            position: absolute;
+            z-index: 5;
+            top: 50%;
+            left: 50%;
+            width: min(590px, calc(100% - 28px));
+            max-height: calc(100% - 24px);
+            overflow: auto;
+            padding: clamp(16px, 4vw, 26px);
+            border: 3px solid var(--green);
+            border-radius: 18px;
+            background: #fffdf8;
+            box-shadow: 0 8px 0 rgba(16, 58, 42, .2), 0 18px 35px rgba(16, 58, 42, .28);
+            transform: translate(-50%, -50%);
+        }
+
+        .quiz-popup::before {
+            position: absolute;
+            top: -9px;
+            left: 28px;
+            width: 17px;
+            height: 17px;
+            border-top: 3px solid var(--green);
+            border-left: 3px solid var(--green);
+            background: #fffdf8;
+            content: "";
+            transform: rotate(45deg);
+        }
+
+        .quiz-popup .mission {
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .quiz-popup .mission-icon {
+            flex-basis: 48px;
+            width: 48px;
+            height: 48px;
+            font-size: 25px;
+        }
+
+        .quiz-popup h2 {
+            font-size: clamp(18px, 3.5vw, 24px);
+        }
+
+        .quiz-popup .answers {
+            gap: 9px;
+        }
+
+        .quiz-popup .answer {
+            min-height: 48px;
+            padding: 10px 12px;
+            font-size: 14px;
+        }
+
+        .quiz-popup .feedback {
+            margin: 12px 0 0;
+            font-size: 14px;
+        }
+
+        .arrival-popup {
+            padding: 14px 20px;
+            text-align: center;
+        }
+
+        .arrival-popup h2 {
+            margin: 4px 0;
+            font-size: 24px;
+        }
+
+        .arrival-popup p {
+            margin: 7px 0;
+            color: #43574a;
+            line-height: 1.35;
+        }
+
+        .arrival-popup .result-badge {
+            width: 52px;
+            height: 52px;
+            margin-bottom: 4px;
+            font-size: 28px;
+        }
+
+        .arrival-popup .primary {
+            margin-top: 3px;
+            padding: 10px 18px;
+        }
+
+        .walk-status {
+            min-height: 22px;
+            margin: 8px 0 22px;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        @keyframes stroll {
+            from { translate: 0 0; }
+            to { translate: 0 -4px; }
+        }
+
+        @keyframes body-bob {
+            from { translate: 0 0; }
+            to { translate: 0 -2px; }
+        }
+
+        @keyframes step-back {
+            from { transform: rotate(-24deg); }
+            to { transform: rotate(24deg); }
+        }
+
+        @keyframes step-front {
+            from { transform: rotate(24deg); }
+            to { transform: rotate(-24deg); }
+        }
+
+        .route {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+            margin: 26px 0;
+            padding: 18px 10px 12px;
+            border: 1px solid #e6dfce;
+            border-radius: 16px;
+            background: #fff;
+        }
+
+        .stop {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            align-items: center;
+            gap: 7px;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .stop-icon {
+            display: grid;
+            width: 42px;
+            height: 42px;
+            place-items: center;
+            border: 2px solid #d5ddcf;
+            border-radius: 50%;
+            background: #f3f5ef;
+            font-size: 20px;
+            filter: grayscale(1);
+        }
+
+        .stop.active,
+        .stop.complete {
+            color: var(--green);
+        }
+
+        .stop.active .stop-icon,
+        .stop.complete .stop-icon {
+            border-color: var(--green);
+            background: var(--yellow);
+            filter: none;
+        }
+
+        .stop.complete .stop-icon {
+            background: #dcebd8;
+        }
+
+        .progress-track {
+            height: 9px;
+            margin: 0 2px 24px;
+            overflow: hidden;
+            border-radius: 99px;
+            background: #e8e9df;
+        }
+
+        .progress-fill {
+            width: 0;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, var(--green), #77a45d);
+            transition: width .35s ease;
+        }
+
+        .mission {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .mission-icon {
+            display: grid;
+            flex: 0 0 58px;
+            width: 58px;
+            height: 58px;
+            place-items: center;
+            border-radius: 16px;
+            background: #e8f0e3;
+            font-size: 30px;
+        }
+
+        .mission-label {
+            margin: 0 0 4px;
+            color: var(--orange);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            margin: 0;
+            color: var(--green);
+            font-family: Georgia, serif;
+            font-size: clamp(21px, 4vw, 28px);
+            line-height: 1.3;
+        }
+
+        .answers {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .answer {
+            min-height: 58px;
+            padding: 14px 16px;
+            border: 2px solid #dbe3d8;
+            border-radius: 12px;
+            color: var(--green);
+            background: white;
+            cursor: pointer;
+            font-weight: 700;
+            text-align: left;
+            transition: transform .15s ease, border-color .15s ease, background .15s ease;
+        }
+
+        .answer:hover:not(:disabled),
+        .answer:focus-visible {
+            border-color: var(--green);
+            background: #f2f7ef;
+            transform: translateY(-2px);
+        }
+
+        .answer:focus-visible,
+        .primary:focus-visible,
+        .back-link:focus-visible {
+            outline: 3px solid var(--orange);
+            outline-offset: 3px;
+        }
+
+        .answer:disabled {
+            cursor: default;
+        }
+
+        .answer.correct {
+            border-color: #3c8653;
+            color: #1d5b32;
+            background: #e3f3e5;
+        }
+
+        .answer.incorrect {
+            border-color: #bd644c;
+            color: #8d3f2a;
+            background: #fff0e9;
+        }
+
+        .feedback {
+            min-height: 28px;
+            margin: 18px 0 0;
+            color: var(--green);
+            font-weight: 700;
+            line-height: 1.5;
+        }
+
+        .feedback.error {
+            color: #9a462f;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .hint {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .primary {
+            padding: 13px 22px;
+            border: 0;
+            border-radius: 10px;
+            color: white;
+            background: var(--orange);
+            cursor: pointer;
+            font-weight: 800;
+            box-shadow: 0 4px 0 #98472f;
+        }
+
+        .primary:hover {
+            background: #ae5438;
+        }
+
+        .primary:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #98472f;
+        }
+
+        .primary[hidden] {
+            display: none;
+        }
+
+        .result {
+            padding: 26px 12px 8px;
+            text-align: center;
+        }
+
+        .result-badge {
+            display: grid;
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 18px;
+            place-items: center;
+            border: 3px solid var(--green);
+            border-radius: 50%;
+            background: var(--yellow);
+            font-size: 46px;
+        }
+
+        .result p {
+            color: #43574a;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 560px) {
+            body {
+                padding: 16px 10px 30px;
+            }
+
+            .topbar {
+                padding: 15px 16px;
+            }
+
+            .brand {
+                font-size: 11px;
+            }
+
+            main {
+                padding: 18px 14px 26px;
+            }
+
+            .hero {
+                padding: 26px 14px;
+            }
+
+            .route {
+                gap: 2px;
+                padding: 14px 4px 10px;
+            }
+
+            .stop {
+                font-size: 9px;
+            }
+
+            .stop-icon {
+                width: 36px;
+                height: 36px;
+                font-size: 17px;
+            }
+
+            .answers {
+                grid-template-columns: 1fr;
+            }
+
+            .actions {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .primary {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+        }
     </style>
 </head>
 
 <body>
-<a href="scratch.html" class="back-link">← Back to Um Pedacinho do Brasil</a>
-    <div class="quiz-container">
-        <h1>Discover Brazil!</h1>
-        <h2>The Brazilian Culture Quiz</h2>
+    <a href="scratch.html" class="back-link">← Back to Um Pedacinho do Brasil</a>
 
-        <p>How well do you know Brazil? Test your knowledge!</p>
+    <div class="game">
+        <header class="topbar">
+            <div class="brand">🌎 Um Pedacinho do Brasil</div>
+            <div class="xp" id="xp">⭐ 0 XP</div>
+        </header>
 
-        <div id="quiz">
-            <h3 id="question">Your first question will appear here!</h3>
+        <main>
+            <section class="hero" aria-labelledby="game-title">
+                <p class="eyebrow">João Pessoa, Paraíba</p>
+                <h1 id="game-title">Tambaú Beach Walk</h1>
+                <p>Take a sunny stroll along the shore. Meet local stops, answer a quick question at each one, and walk all the way to Busto de Tamandaré.</p>
+            </section>
 
-            <div id="answers"></div>
+            <section class="beach-scene" aria-label="Illustrated beach walk from Tambaú to Busto de Tamandaré">
+                <svg class="beach-art" viewBox="0 0 900 280" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sunny tropical beach with blue ocean, sand, palm trees, and a seaside promenade">
+                    <defs>
+                        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#a9e3ec"/>
+                            <stop offset="1" stop-color="#e0f3df"/>
+                        </linearGradient>
+                        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#4ab7c1"/>
+                            <stop offset="1" stop-color="#138b9f"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="900" height="280" fill="url(#sky)"/>
+                    <circle cx="760" cy="48" r="28" fill="#ffd66b"/>
+                    <path d="M0 112 Q135 94 280 111 T560 108 T900 108 V198 H0Z" fill="url(#sea)"/>
+                    <path d="M0 142 Q90 128 180 142 T360 142 T540 142 T720 142 T900 142" fill="none" stroke="#d4f4e9" stroke-width="5" opacity=".8"/>
+                    <path d="M0 168 Q100 155 200 168 T400 168 T600 168 T800 168 T1000 168" fill="none" stroke="#bcebe2" stroke-width="3" opacity=".8"/>
+                    <path d="M0 187 Q175 169 360 190 T710 185 T1000 190 V280 H0Z" fill="#f3d9a1"/>
+                    <path d="M0 194 Q190 180 390 198 T780 191 T1000 198" fill="none" stroke="#fff4d6" stroke-width="8"/>
+                    <path d="M0 238 Q220 218 430 239 T900 234" fill="none" stroke="#dfbd7d" stroke-width="3" opacity=".55"/>
+                    <path d="M0 252 H900 V280 H0Z" fill="#d9c292"/>
+                    <path d="M112 175 L122 58" stroke="#795534" stroke-width="10" stroke-linecap="round"/>
+                    <path d="M121 61 Q75 40 56 65 Q83 66 103 77 Q68 76 60 97 Q94 86 118 83 Q92 102 96 119 Q119 96 130 81 Q135 111 152 116 Q148 92 137 74 Q166 87 185 72 Q156 65 134 66 Q157 54 156 37 Q137 47 121 61" fill="#438453"/>
+                    <path d="M825 178 L833 82" stroke="#795534" stroke-width="8" stroke-linecap="round"/>
+                    <path d="M833 83 Q790 62 774 84 Q797 86 816 97 Q783 94 778 113 Q807 104 828 101 Q804 121 810 137 Q832 115 840 99 Q847 126 863 130 Q857 108 846 91 Q872 104 890 91 Q867 82 843 84 Q864 69 861 55 Q844 67 833 83" fill="#438453"/>
+                    <path d="M869 199 v-29 h14 v29 m-21 0 v-17 h10 v17" fill="#fffdf8" stroke="#be6546" stroke-width="3"/>
+                </svg>
+                <div class="scene-caption">🌊 Praia de Tambaú</div>
+                <div id="beach-stops"></div>
+                <div class="walker" id="walker" role="img" aria-label="Your tourist is at the start of the walk">
+                    <svg class="pixel-person" viewBox="0 0 48 72" aria-hidden="true">
+                        <g class="person-body">
+                            <rect x="14" y="3" width="21" height="5" rx="1" fill="#c96a43"/>
+                            <rect x="18" y="0" width="13" height="4" fill="#174d38"/>
+                            <rect x="17" y="9" width="17" height="15" fill="#e7a66f"/>
+                            <rect x="13" y="13" width="5" height="6" fill="#e7a66f"/>
+                            <rect x="32" y="13" width="5" height="6" fill="#e7a66f"/>
+                            <rect x="27" y="14" width="3" height="3" fill="#20352c"/>
+                            <rect x="14" y="24" width="21" height="19" fill="#e9b844"/>
+                            <rect x="8" y="27" width="7" height="16" fill="#c96a43"/>
+                            <rect x="35" y="27" width="6" height="15" fill="#e7a66f"/>
+                            <rect x="11" y="28" width="5" height="12" fill="#174d38"/>
+                            <rect x="16" y="42" width="8" height="17" fill="#174d38"/>
+                            <rect x="26" y="42" width="8" height="17" fill="#174d38"/>
+                            <g class="person-leg leg-back">
+                                <rect x="16" y="55" width="8" height="12" fill="#e7a66f"/>
+                                <rect x="13" y="65" width="12" height="5" fill="#c96a43"/>
+                            </g>
+                            <g class="person-leg leg-front">
+                                <rect x="26" y="55" width="8" height="12" fill="#e7a66f"/>
+                                <rect x="25" y="65" width="12" height="5" fill="#174d38"/>
+                            </g>
+                            <rect x="34" y="26" width="5" height="16" fill="#c96a43"/>
+                        </g>
+                    </svg>
+                </div>
+                <section class="quiz-popup" id="gameplay" hidden role="dialog" aria-modal="true" aria-labelledby="question">
+                    <div class="mission">
+                        <div class="mission-icon" id="mission-icon" aria-hidden="true">🏖️</div>
+                        <div>
+                            <p class="mission-label" id="mission-label"></p>
+                            <h2 id="question"></h2>
+                        </div>
+                    </div>
+                    <div class="answers" id="answers"></div>
+                    <p class="feedback" id="feedback" role="status"></p>
+                </section>
+                <section class="arrival-popup" id="result" hidden role="dialog" aria-modal="true" aria-labelledby="arrival-title"></section>
+            </section>
+            <p class="walk-status" id="walk-status" role="status">Your walk begins on the Tambaú waterfront.</p>
+            <button class="primary" id="start-button" type="button">Start walking →</button>
 
-            <p id="feedback"></p>
-
-            <p id="score">Score: 0</p>
-
-            <button id="next-button">Next Question</button>
-        </div>
+            <div class="progress-track" role="progressbar" aria-label="Journey progress" aria-valuemin="0"
+                aria-valuemax="100" aria-valuenow="0" id="progress">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </main>
     </div>
 
     <script>
+        const stops = [
+            { place: "Tambaú", icon: "🏖️", position: 22 },
+            { place: "Feirinha", icon: "🧺", position: 42 },
+            { place: "Picãozinho", icon: "🐠", position: 62 },
+            { place: "Calçadão", icon: "🌴", position: 79 }
+        ];
 
-const questions = [
-    {
-        question: "1. Which Brazilian dish is traditionally made with black beans and pork?",
-        answers: ["Pão de queijo", "Feijoada", "Brigadeiro", "Moqueca"],
-        correct: "Feijoada"
-    },
-    {
-        question: "2. What is the traditional music and dance style especially popular in Northeast Brazil?",
-        answers: ["Forró", "Tango", "Flamenco", "Salsa"],
-        correct: "Forró"
-    },
-    {
-        question: "3. What does 'obrigado' mean in Portuguese?",
-        answers: ["Hello", "Goodbye", "Thank you", "Please"],
-        correct: "Thank you"
-    },
-    {
-        question: "4. Which celebration is famous for colorful costumes, parades, and samba?",
-        answers: ["Festa Junina", "Carnaval", "Réveillon", "Páscoa"],
-        correct: "Carnaval"
-    },
-    {
-        question: "5. What is the capital of Brazil?",
-        answers: ["Rio de Janeiro", "São Paulo", "Salvador", "Brasília"],
-        correct: "Brasília"
-    }
-];
+        const questions = [
+            {
+                question: "João Pessoa is the capital of which Brazilian state?",
+                answers: ["Pernambuco", "Paraíba", "Ceará", "Alagoas"],
+                correct: "Paraíba",
+                fact: "João Pessoa is the capital of Paraíba, on Brazil's northeastern coast."
+            },
+            {
+                question: "What might you browse for at Tambaú's artisan market?",
+                answers: ["Handmade local crafts", "Ski equipment", "Snow globes", "Hockey sticks"],
+                correct: "Handmade local crafts",
+                fact: "The Feirinha de Tambaú is a popular place to browse local crafts, gifts, and food."
+            },
+            {
+                question: "At low tide, what can visitors explore near Picãozinho?",
+                answers: ["Natural pools among reefs", "A snowy mountain", "A desert canyon", "A glacier"],
+                correct: "Natural pools among reefs",
+                fact: "Picãozinho is known for natural pools among coastal reefs, visited when the tide is low."
+            },
+            {
+                question: "What is a “calçadão” along the beach?",
+                answers: ["A seaside promenade", "A fishing boat", "A fruit drink", "A sand dune"],
+                correct: "A seaside promenade",
+                fact: "A calçadão is a paved public promenade—perfect for a stroll beside the beach."
+            }
+        ];
 
-let currentQuestion = 0;
-let score = 0;
-let answered = false;
+        let currentQuestion = 0;
+        let xp = 0;
+        let answered = false;
+        let gameState = "ready";
 
-const questionElement = document.getElementById("question");
-const answersElement = document.getElementById("answers");
-const feedbackElement = document.getElementById("feedback");
-const scoreElement = document.getElementById("score");
-const nextButton = document.getElementById("next-button");
+        const stopsElement = document.getElementById("beach-stops");
+        const progressElement = document.getElementById("progress");
+        const progressFill = document.getElementById("progress-fill");
+        const questionElement = document.getElementById("question");
+        const answersElement = document.getElementById("answers");
+        const feedbackElement = document.getElementById("feedback");
+        const xpElement = document.getElementById("xp");
+        const missionIcon = document.getElementById("mission-icon");
+        const missionLabel = document.getElementById("mission-label");
+        const startButton = document.getElementById("start-button");
+        const gameplayElement = document.getElementById("gameplay");
+        const resultElement = document.getElementById("result");
+        const walker = document.getElementById("walker");
+        const walkStatus = document.getElementById("walk-status");
 
-function showQuestion() {
-    answered = false;
+        function renderStops() {
+            stopsElement.innerHTML = "";
 
-    const current = questions[currentQuestion];
+            stops.forEach(function (stop, index) {
+                const item = document.createElement("div");
+                const state = index < currentQuestion ? "complete" : index === currentQuestion ? "active" : "";
+                item.className = "beach-marker " + state;
+                item.style.left = stop.position + "%";
+                item.setAttribute("aria-label", stop.place + (index < currentQuestion ? ", complete" : ""));
+                item.innerHTML = '<span class="marker-icon" aria-hidden="true">' +
+                    (index < currentQuestion ? "✓" : stop.icon) + "</span><span>" + stop.place + "</span>";
+                stopsElement.appendChild(item);
+            });
 
-    questionElement.textContent = current.question;
-    answersElement.innerHTML = "";
-    feedbackElement.textContent = "";
+            const destination = document.createElement("div");
+            destination.className = "beach-marker destination" +
+                (gameState === "walking" && currentQuestion === questions.length ? " active" : "");
+            destination.style.left = "94%";
+            destination.setAttribute("aria-label", "Busto de Tamandaré, destination");
+            destination.innerHTML = '<span class="marker-icon" aria-hidden="true">🗿</span><span>Busto</span>';
+            stopsElement.appendChild(destination);
+        }
 
-    current.answers.forEach(function(answer) {
-        const button = document.createElement("button");
+        function updateProgress() {
+            const percentage = Math.round(((parseFloat(walker.style.left) || 4) - 4) / 90 * 100);
+            progressFill.style.width = percentage + "%";
+            progressElement.setAttribute("aria-valuenow", String(percentage));
+            xpElement.textContent = "⭐ " + xp + " XP";
+        }
 
-        button.textContent = answer;
+        function walkTo(position, message, onArrival) {
+            gameState = "walking";
+            walker.classList.add("walking");
+            walkStatus.textContent = message;
+            walker.setAttribute("aria-label", message);
+            walker.style.left = position + "%";
+            renderStops();
+            updateProgress();
 
-        button.addEventListener("click", function() {
-            checkAnswer(answer);
-        });
+            window.setTimeout(function () {
+                walker.classList.remove("walking");
+                onArrival();
+            }, 1250);
+        }
 
-        answersElement.appendChild(button);
-    });
-}
+        function showQuestion() {
+            answered = false;
+            const current = questions[currentQuestion];
+            const stop = stops[currentQuestion];
 
-function checkAnswer(answer) {
-    if (answered) {
-        return;
-    }
+            questionElement.textContent = current.question;
+            missionIcon.textContent = stop.icon;
+            missionLabel.textContent = "Beach stop " + (currentQuestion + 1) + " of " + questions.length + " · " + stop.place;
+            feedbackElement.textContent = "";
+            feedbackElement.className = "feedback";
+            answersElement.innerHTML = "";
+            walkStatus.textContent = "You arrived at " + stop.place + ". Take a look around!";
+            walker.setAttribute("aria-label", "Your tourist stopped at " + stop.place);
+            gameState = "question";
+            gameplayElement.hidden = false;
+            renderStops();
+            updateProgress();
 
-    answered = true;
+            current.answers.forEach(function (answer) {
+                const button = document.createElement("button");
+                button.className = "answer";
+                button.type = "button";
+                button.textContent = answer;
+                button.addEventListener("click", function () {
+                    checkAnswer(answer, button);
+                });
+                answersElement.appendChild(button);
+            });
+            answersElement.querySelector("button").focus();
+        }
 
-    if (answer === questions[currentQuestion].correct) {
-        score++;
-        feedbackElement.textContent = "Correct! Muito bem! 🎉";
-    } else {
-        feedbackElement.textContent =
-            "Not quite! The correct answer is " +
-            questions[currentQuestion].correct + ".";
-    }
+        function checkAnswer(answer, selectedButton) {
+            if (answered) {
+                return;
+            }
 
-    scoreElement.textContent = "Score: " + score;
+            answered = true;
+            const current = questions[currentQuestion];
+            const answerButtons = answersElement.querySelectorAll("button");
 
-    nextButton.style.display = "inline-block";
-}
+            answerButtons.forEach(function (button) {
+                button.disabled = true;
+                if (button.textContent === current.correct) {
+                    button.classList.add("correct");
+                }
+            });
 
-function nextQuestion() {
-    currentQuestion++;
+            if (answer === current.correct) {
+                xp += 100;
+                feedbackElement.textContent = "Correct! +100 XP — " + current.fact;
+                selectedButton.classList.add("correct");
+            } else {
+                feedbackElement.textContent = "Not quite! " + current.fact;
+                feedbackElement.classList.add("error");
+                selectedButton.classList.add("incorrect");
+            }
 
-    if (currentQuestion < questions.length) {
-        showQuestion();
-        nextButton.style.display = "none";
-    } else {
-        showResults();
-    }
-}
+            gameState = "answered";
+            updateProgress();
+            window.setTimeout(function () {
+                gameplayElement.hidden = true;
+                currentQuestion++;
+                if (currentQuestion < questions.length) {
+                    walkTo(
+                        stops[currentQuestion].position,
+                        "Back on the move—walking to " + stops[currentQuestion].place + "…",
+                        showQuestion
+                    );
+                } else {
+                    walkTo(94, "Final stretch—walking to Busto de Tamandaré…", showResults);
+                }
+            }, 1500);
+        }
 
-function showResults() {
-    questionElement.textContent = "Quiz Complete! 🇧🇷";
-    answersElement.innerHTML = "";
+        function showResults() {
+            progressFill.style.width = "100%";
+            progressElement.setAttribute("aria-valuenow", "100");
+            renderStops();
+            walkStatus.textContent = "You made it to Busto de Tamandaré in Tambaú, João Pessoa!";
+            resultElement.hidden = false;
+            walker.setAttribute("aria-label", "Your tourist reached Busto de Tamandaré");
 
-    feedbackElement.textContent =
-        "You got " + score + " out of " + questions.length +
-        " questions correct!";
+            const correctCount = xp / 100;
+            const message = correctCount === questions.length
+                ? "Perfect stroll! You explored Tambaú like a true local."
+                : correctCount >= 3
+                    ? "What a lovely walk! You discovered so much about João Pessoa."
+                    : "Walk complete! There's always more to discover along Paraíba's coast.";
 
-    scoreElement.textContent = "Final Score: " + score +
-        " / " + questions.length;
+            resultElement.innerHTML =
+                '<div class="result-badge" aria-hidden="true">🏆</div>' +
+                '<p class="eyebrow">You reached the end of the beach</p>' +
+                '<h2 id="arrival-title">Chegamos ao Busto!</h2>' +
+                "<p>You arrived at Busto de Tamandaré, by Tambaú beach in João Pessoa.</p>" +
+                "<p>" + message + "</p>" +
+                "<p><strong>" + correctCount + " of " + questions.length + " questions correct · " + xp + " XP earned</strong></p>" +
+                '<button class="primary" id="play-again" type="button">Take another walk ↻</button>';
+            document.getElementById("play-again").addEventListener("click", restartGame);
+        }
 
-    nextButton.textContent = "Play Again";
-    nextButton.onclick = restartQuiz;
-}
+        function startWalk() {
+            if (gameState === "ready") {
+                startButton.hidden = true;
+                walkTo(
+                    stops[0].position,
+                    "Strolling along the shore toward your first stop…",
+                    showQuestion
+                );
+            }
+        }
 
-function restartQuiz() {
-    currentQuestion = 0;
-    score = 0;
+        function restartGame() {
+            currentQuestion = 0;
+            xp = 0;
+            answered = false;
+            gameState = "ready";
+            walker.style.left = "4%";
+            walker.classList.remove("walking");
+            walker.setAttribute("aria-label", "Your tourist is at the start of the walk");
+            gameplayElement.hidden = true;
+            resultElement.hidden = true;
+            startButton.hidden = false;
+            startButton.disabled = false;
+            walkStatus.textContent = "Your walk begins on the Tambaú waterfront.";
+            answersElement.innerHTML = "";
+            renderStops();
+            updateProgress();
+        }
 
-    scoreElement.textContent = "Score: 0";
-    nextButton.textContent = "Next Question";
-    nextButton.onclick = nextQuestion;
-
-    nextButton.style.display = "none";
-
-    showQuestion();
-}
-
-nextButton.onclick = nextQuestion;
-nextButton.style.display = "none";
-
-showQuestion();
-
+        startButton.addEventListener("click", startWalk);
+        renderStops();
+        updateProgress();
     </script>
-
 </body>
+
 </html>
